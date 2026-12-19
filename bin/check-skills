@@ -19,13 +19,13 @@ for dir in skills/*/; do
     frontmatter=$(sed -n '2,/^---$/p' "$skill")
     declared=$(printf '%s\n' "$frontmatter" | sed -n 's/^name: *//p')
     [ "$declared" = "$name" ] || fail "$skill: name is '$declared', directory is '$name'"
-    printf '%s\n' "$frontmatter" | grep -q '^description: .' || fail "$skill: no description"
+    grep -q '^description: .' <<< "$frontmatter" || fail "$skill: no description"
 
     lines=$(awk 'END { print NR }' "$skill")
     [ "$lines" -lt 60 ] || fail "$skill: $lines lines, limit 60"
 
     claude_explicit=false
-    printf '%s\n' "$frontmatter" | grep -qE '^disable-model-invocation: *true *$' && claude_explicit=true
+    grep -qE '^disable-model-invocation: *true *$' <<< "$frontmatter" && claude_explicit=true
     codex_explicit=false
     grep -qsE '^ *allow_implicit_invocation: *false *$' "${dir}agents/openai.yaml" && codex_explicit=true
     if [ "$claude_explicit" != "$codex_explicit" ]; then
