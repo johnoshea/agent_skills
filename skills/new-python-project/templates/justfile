@@ -5,3 +5,8 @@ check:
     uv run ruff format --check .
     bca check
     uv run pytest -q
+
+# Scan uv.lock for known vulnerabilities. It needs network access, so it is
+# kept out of `check` and the commit hooks. The threshold is in pyproject.toml.
+audit:
+    uv run pysentry-rs --compact .

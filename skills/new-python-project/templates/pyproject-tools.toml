@@ -49,6 +49,19 @@ max-complexity = 10
 # The dependency cooldown, for machines without the user-level uv setting.
 exclude-newer = "14 days"
 
+[tool.pysentry]
+version = 1
+
+[tool.pysentry.defaults]
+# `just audit` fails on a HIGH or CRITICAL advisory. It also fails on an
+# advisory without a CVSS score, which pysentry reports as UNKNOWN.
+fail_on = "high"
+
+[tool.pysentry.ignore]
+# John decides each finding. pysentry has no field for a reason or an expiry,
+# so give each ignored ID a comment with both.
+ids = []
+
 # Allow Claude Code-hosted Pyright plugin to find local .venv for checking
 [tool.pyright]
 venvPath = "."
