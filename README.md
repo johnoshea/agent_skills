@@ -4,7 +4,7 @@ John's personal skills for Claude Code and Codex. Each directory under `skills/`
 
 | Skill | Does |
 |---|---|
-| `plainly` | Rewrites the last reply, a file's comments, a commit message, an issue, or a document in plain language, ISO 24495-1. Its cold read of commit messages and explanations is off. The procedure is in `skills/plainly/references/cold-read.md`. |
+| `plainly` | Rewrites the last reply, a file's comments, a commit message, an issue, or a document in plain language, ISO 24495-1, then checks actors, buried actions, clutter, flow and unity. Its cold read of commit messages and explanations is off. The procedure is in `skills/plainly/references/cold-read.md`. |
 | `new-python-project` | Scaffolds a Python project: uv with the uv_build backend, ruff configured in `pyproject.toml`, bca thresholds in `bca.toml`, a justfile `check` recipe, prek hooks that lint on every commit, and a `just audit` vulnerability scan with pysentry. |
 
 ## Prerequisites

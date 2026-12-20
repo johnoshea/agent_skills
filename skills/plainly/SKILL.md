@@ -19,10 +19,11 @@ If the argument is ambiguous, ask which target he means.
 
 The Writing style and Who acts in a sentence sections of John's CLAUDE.md are stricter than the standard. Follow them.
 
-## Actor check
+## Checks
 
-After the rewrite, make one more pass, for actors only.
+After the rewrite, make one pass for each check below, in order. Look for one thing per pass.
 
+**Actors.**
 1. For each action verb, find its subject. Include subjects in relative
    clauses ("a status that makes...") and pronouns ("when it waits...").
 2. If the subject cannot execute, rewrite the sentence with the patterns
@@ -30,6 +31,14 @@ After the rewrite, make one more pass, for actors only.
 3. If the verb is a verb of mind, check that its subject is a person.
 4. For each "whose", "its" and "has", check the direction of the
    relationship.
+
+**Buried actions.** Read the first seven or eight words of each sentence. Rewrite the sentence when its main action is a noun: "performs validation of" becomes "validates". Rewrite it when no actor is named and the reader needs to know who acts: "There is a need for validation" becomes "`parse()` must validate the input".
+
+**Clutter.** Delete each word listed in `references/clutter.md` unless the sentence loses meaning without it. Keep one hedge per claim, and only where the claim is uncertain.
+
+**Flow.** Start each sentence with something the reader already knows, and end it with the new information. Put the word that carries the point last. Keep the subjects of a paragraph on one topic. Fix choppy text by reordering sentences, never by joining them.
+
+**Unity.** Keep one tense, one person and one register throughout.
 
 ## Cold read
 
